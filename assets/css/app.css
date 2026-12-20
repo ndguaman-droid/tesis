@@ -1,0 +1,163 @@
+/* =========================================================
+   ESTILOS DEL SISTEMA DE INSCRIPCIÓN Y MATRICULACIÓN - ISTMS
+========================================================= */
+
+:root {
+    --istms-azul: #164d76;
+    --istms-azul-oscuro: #0f3654;
+    --istms-celeste: #3999b2;
+    --istms-fondo: #f3f6f9;
+}
+
+body.fondo-sistema {
+    background: var(--istms-fondo);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body.fondo-sistema > main { flex: 1; }
+
+.barra-sistema { background: var(--istms-azul); box-shadow: 0 2px 6px rgba(0, 0, 0, .15); }
+.logo-barra { height: 46px; width: auto; }
+.pie-sistema { background: var(--istms-azul); color: #fff; text-align: center; padding: 16px; margin-top: 24px; }
+
+.btn-primary { background: var(--istms-azul); border-color: var(--istms-azul); }
+.btn-primary:hover, .btn-primary:focus { background: var(--istms-azul-oscuro); border-color: var(--istms-azul-oscuro); }
+.btn-outline-primary { color: var(--istms-azul); border-color: var(--istms-azul); }
+.btn-outline-primary:hover { background: var(--istms-azul); border-color: var(--istms-azul); }
+.text-istms { color: var(--istms-azul); }
+a { color: var(--istms-azul); }
+
+.tarjeta { background: #fff; border: 1px solid #dfe6ee; border-radius: 12px; box-shadow: 0 1px 3px rgba(16, 40, 64, .05); }
+.tarjeta-login { max-width: 460px; }
+
+/* Formulario */
+.seccion-form {
+    font-size: 1rem; font-weight: 700; color: var(--istms-azul);
+    border-bottom: 2px solid #e1e8f0; padding-bottom: 6px; margin: 28px 0 16px;
+    text-transform: uppercase; letter-spacing: .03em;
+}
+.seccion-form:first-of-type { margin-top: 4px; }
+.form-label { font-weight: 500; font-size: .92rem; }
+.requerido::after { content: " *"; color: #c0392b; }
+.mini-foto { width: 96px; height: 118px; object-fit: cover; border: 1px solid #ced4da; border-radius: 6px; }
+.aviso-datos { background: #f7f9fc; border: 1px solid #dfe6ee; border-radius: 8px; padding: 14px 16px; font-size: .9rem; }
+
+/* Pasos del trámite */
+.pasos { list-style: none; padding: 0; margin: 0; }
+.pasos li { position: relative; padding: 0 0 18px 38px; }
+.pasos li::before {
+    content: ""; position: absolute; left: 11px; top: 26px; bottom: 0; width: 2px; background: #dbe3ec;
+}
+.pasos li:last-child::before { display: none; }
+.pasos .punto {
+    position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%;
+    background: #dbe3ec; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; font-weight: 700;
+}
+.pasos .hecho .punto { background: #198754; }
+.pasos .actual .punto { background: var(--istms-azul); box-shadow: 0 0 0 4px rgba(22, 77, 118, .18); }
+.pasos .alerta .punto { background: #e0a800; }
+.pasos .error .punto { background: #dc3545; }
+.pasos .titulo-paso { font-weight: 600; }
+
+/* Panel del postulante */
+.panel-cabecera { border-top: 4px solid var(--istms-azul); }
+.recorrido { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; counter-reset: paso; }
+.recorrido li { position: relative; text-align: center; padding: 0 4px; }
+.recorrido li::before { content: ""; position: absolute; top: 15px; left: -50%; width: 100%; height: 3px; background: #dbe3ec; z-index: 0; }
+.recorrido li:first-child::before { display: none; }
+.recorrido li.hecho::before, .recorrido li.actual::before, .recorrido li.alerta::before, .recorrido li.error::before { background: #9fc7d6; }
+.recorrido .punto {
+    position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 50%; margin: 0 auto 6px; display: flex;
+    align-items: center; justify-content: center; font-weight: 700; font-size: 14px; background: #e6ecf2; color: #6b7a88; border: 2px solid #fff;
+}
+.recorrido .hecho .punto { background: #198754; color: #fff; }
+.recorrido .actual .punto { background: var(--istms-azul); color: #fff; box-shadow: 0 0 0 4px rgba(22, 77, 118, .18); }
+.recorrido .alerta .punto { background: #f0ad00; color: #fff; }
+.recorrido .error .punto { background: #dc3545; color: #fff; }
+.recorrido .titulo-paso { display: block; font-weight: 600; font-size: .86rem; }
+.recorrido .actual .titulo-paso { color: var(--istms-azul); }
+.recorrido .texto-paso { display: block; font-size: .74rem; color: #6b7a88; line-height: 1.2; }
+.proximo-paso { border-left: 6px solid var(--istms-azul); background: linear-gradient(90deg, #f3f8fc 0%, #fff 60%); }
+.proximo-paso.borde-success { border-left-color: #198754; background: linear-gradient(90deg, #eef8f1 0%, #fff 60%); }
+.proximo-paso.borde-warning { border-left-color: #f0ad00; background: linear-gradient(90deg, #fff8e6 0%, #fff 60%); }
+.proximo-paso.borde-danger { border-left-color: #dc3545; background: linear-gradient(90deg, #fdf0f1 0%, #fff 60%); }
+.proximo-paso.borde-info { border-left-color: var(--istms-celeste); }
+.proximo-paso.borde-secondary { border-left-color: #8a96a3; background: #fff; }
+.fecha-examen { background: #fff; border: 1px solid #cfe2ea; border-radius: 10px; padding: 12px 16px; display: inline-block; }
+.acceso-rapido { display: block; height: 100%; padding: 12px 14px; border: 1px solid #dfe6ee; border-radius: 10px; text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s; }
+.acceso-rapido:hover { border-color: var(--istms-celeste); box-shadow: 0 4px 12px rgba(16, 40, 64, .08); }
+.acceso-rapido strong { display: block; color: var(--istms-azul); }
+.acceso-rapido span { font-size: .82rem; color: #6b7a88; }
+.historial { list-style: none; padding: 0 0 0 16px; margin: 0; border-left: 2px solid #e1e8f0; }
+.historial li { position: relative; padding: 0 0 14px 12px; }
+.historial li::before { content: ""; position: absolute; left: -23px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--istms-celeste); border: 2px solid #fff; }
+.avatar-foto { width: 120px; height: 145px; object-fit: cover; border-radius: 10px; border: 1px solid #d5dde6; }
+.avatar-iniciales { width: 96px; height: 96px; border-radius: 50%; background: var(--istms-azul); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; }
+.datos-postulante dt { font-weight: 500; color: #6b7a88; }
+.datos-postulante dd { margin-bottom: 8px; font-weight: 600; }
+@media (max-width: 767px) {
+    .recorrido { grid-template-columns: 1fr; gap: 0; text-align: left; }
+    .recorrido li { text-align: left; display: grid; grid-template-columns: 40px 1fr; padding: 0 0 12px; }
+    .recorrido li::before { display: none; }
+    .recorrido .punto { grid-row: span 2; margin: 0; }
+}
+
+/* Hoja de inscripción / ficha (pantalla e impresión) */
+.hoja { background: #fff; color: #1d2630; border: 1px solid #d5dde6; border-radius: 8px; padding: 26px 30px; font-size: 14px; }
+.hoja-cabecera { display: flex; align-items: center; gap: 16px; border-bottom: 3px solid var(--istms-azul); padding-bottom: 12px; margin-bottom: 16px; }
+.hoja-logo { width: 62px; height: 62px; object-fit: contain; }
+.hoja-inst { font-weight: 700; color: var(--istms-azul); font-size: 16px; }
+.hoja-titulo { font-weight: 700; letter-spacing: .04em; font-size: 15px; }
+.hoja-sub { font-size: 12px; color: #65717c; }
+.hoja-cuerpo { display: flex; gap: 22px; align-items: flex-start; }
+.hoja-foto { width: 130px; height: 160px; object-fit: cover; border: 1px solid #b9c4cf; border-radius: 4px; background: #f2f5f9; }
+.hoja-nombre { font-size: 18px; font-weight: 700; margin-bottom: 8px; text-transform: uppercase; }
+.hoja-seccion {
+    font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--istms-azul);
+    background: #eef3f8; padding: 6px 10px; margin: 16px 0 6px; border-radius: 4px;
+}
+.hoja-tabla { width: 100%; border-collapse: collapse; }
+.hoja-tabla th, .hoja-tabla td { padding: 5px 8px; border-bottom: 1px solid #e5ebf1; vertical-align: top; text-align: left; }
+.hoja-tabla th { width: 34%; color: #4b5a68; font-weight: 600; }
+.hoja-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.hoja-firma { display: flex; justify-content: flex-end; margin-top: 46px; text-align: center; font-size: 13px; color: #4b5a68; }
+.tabla-familia th { background: var(--istms-azul); color: #fff; font-weight: 600; font-size: 13px; }
+
+/* Panel administrativo */
+.admin-layout { display: flex; min-height: 100vh; }
+.admin-menu { width: 250px; background: var(--istms-azul-oscuro); color: #cfe0ee; flex-shrink: 0; }
+.admin-menu .marca { padding: 18px; display: flex; gap: 10px; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.admin-menu .marca img { height: 42px; }
+.admin-menu a { display: block; padding: 10px 20px; color: #cfe0ee; text-decoration: none; font-size: .94rem; border-left: 3px solid transparent; }
+.admin-menu a:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+.admin-menu a.activo { background: rgba(255, 255, 255, .1); color: #fff; border-left-color: #6fc3d9; }
+.admin-menu .grupo { padding: 14px 20px 4px; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: #7fa3bf; }
+.admin-contenido { flex: 1; min-width: 0; background: var(--istms-fondo); }
+.admin-top { background: #fff; border-bottom: 1px solid #dfe6ee; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; }
+.admin-cuerpo { padding: 24px; }
+.cifra { font-size: 2.1rem; font-weight: 700; line-height: 1; }
+.tabla-admin { background: #fff; }
+.tabla-admin th { font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; color: #5b6b7a; background: #f6f8fb; white-space: nowrap; }
+.foto-lista { width: 38px; height: 46px; object-fit: cover; border-radius: 4px; border: 1px solid #dde3ea; }
+.visor-doc { width: 100%; height: 520px; border: 1px solid #dfe6ee; border-radius: 8px; background: #f6f8fb; }
+
+@media (max-width: 900px) {
+    .admin-layout { flex-direction: column; }
+    .admin-menu { width: 100%; }
+    .hoja-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 576px) {
+    .hoja { padding: 16px; }
+    .hoja-cuerpo { flex-direction: column; }
+}
+
+@media print {
+    .no-print, .barra-sistema, .pie-sistema, .admin-menu, .admin-top, .modal-header, .modal-footer { display: none !important; }
+    body, body.fondo-sistema, .admin-contenido { background: #fff !important; }
+    .hoja { border: none; padding: 0; }
+    .modal, .modal-dialog, .modal-content, .modal-body { position: static !important; display: block !important; overflow: visible !important; border: 0 !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+    body.modal-open > *:not(.modal) { display: none !important; }
+    .hoja-tabla th, .hoja-tabla td { padding: 3px 6px; }
+}
